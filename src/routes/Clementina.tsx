@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const Clementina = () => {
   return (
     <div className='flex flex-col gap-10'>
@@ -68,6 +70,23 @@ const Clementina = () => {
       <div>
         <h3>In Season</h3>
         <div className='flex flex-col gap-4'>
+          <Link
+            to='/fables-zine'
+            className='border border-[--text] rounded-xl overflow-clip flex flex-row hover:opacity-80 transition-opacity'
+          >
+            <img
+              src='/images/FFTFH-profile.jpg'
+              alt='Fables from the Frost Hag'
+              className='h-32 w-32 object-cover flex-shrink-0'
+            />
+            <div className='p-4 flex flex-col gap-2 justify-center'>
+              <p className='mb-0 font-bold'>Fables from the Frost Hag</p>
+              <p className='mb-0 text-sm opacity-70'>
+                a winter zine by Niki and Clementina
+              </p>
+            </div>
+          </Link>
+
           <a
             href='https://www.saorstudio.com/packages?_mt=%2Fbuy%2F48717%3FactiveProduct%3Dcredits-15158'
             target='_blank'

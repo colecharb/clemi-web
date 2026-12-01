@@ -19,6 +19,13 @@ await Promise.all(
     if (ext === '.jpg' || ext === '.jpeg') {
       const filePath = path.join(photosDir, file);
       try {
+        // Skip photos that are already progressive: re-encoding is lossy
+        // and produces new bytes every run, which churns git.
+        const { isProgressive } = await sharp(filePath).metadata();
+        if (isProgressive) {
+          console.log(`- Already progressive, skipping: ${file}`);
+          return;
+        }
         await sharp(filePath)
           .jpeg({ progressive: true })
           .toBuffer()

@@ -15,7 +15,7 @@ const Page = ({ children }: PropsWithChildren) => {
         src='/images/campfire.gif'
         className='z-20 fixed bottom-[90px] sm:bottom-5 right-0 drop-shadow-[var(--background)] w-[40vw] max-w-[250px]'
       />
-      <div className='z-10 fixed bottom-0 left-0 right-0 h-[30vh] bg-gradient-to-t from-black to-transparent ' />
+      <div className='z-10 fixed bottom-0 left-0 right-0 h-[30vh] bg-gradient-to-t from-black to-transparent pointer-events-none' />
     </div>
   );
 };
